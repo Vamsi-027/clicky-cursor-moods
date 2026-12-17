@@ -68,6 +68,7 @@ To pick a mood from your app's state, use `ClickyCursorMoodRules.moodToShow(isLi
 
 - `Sources/ClickyCursorMoods/ClickyCursorMoods.swift` holds the moods, poses, blending and body outline. It is plain math and has no UI.
 - `Sources/ClickyCursorMoods/ClickyCursorMoodView.swift` is the SwiftUI view that draws a mood in a `Canvas`.
+- `Sources/ClickyCursorMoods/ClickyCursorMoodPreview.swift` is an Xcode preview of every mood: open `Package.swift` in Xcode, open this file, and click a mood in the canvas.
 - `Tests/` has 24 tests, written with Swift Testing.
 
 MIT licensed. From [Clicky](https://clickyformac.vercel.app), a Mac companion that points, draws and talks you through your screen.
