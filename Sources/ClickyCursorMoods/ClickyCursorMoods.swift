@@ -23,7 +23,7 @@ import CoreGraphics
 
 // MARK: - Moods
 
-enum ClickyCursorMood: String, CaseIterable, Sendable {
+public enum ClickyCursorMood: String, CaseIterable, Sendable {
     /// Waiting beside the mouse: soft breathing, eyes wander a little.
     case calm
     /// Push-to-talk held: turns sideways and holds an ear out, sound
@@ -47,7 +47,7 @@ enum ClickyCursorMood: String, CaseIterable, Sendable {
     /// A reaction plays once for this long, then the cursor goes back to
     /// the mood of what Clicky is doing. Moods that follow a state (calm,
     /// listening, thinking, pointing, working) last as long as the state.
-    var reactionLengthInSeconds: Double? {
+    public var reactionLengthInSeconds: Double? {
         switch self {
         case .happy: return 1.9
         case .unsure: return 3.2
@@ -59,13 +59,13 @@ enum ClickyCursorMood: String, CaseIterable, Sendable {
 }
 
 /// Which mood the cursor shows for what Clicky is doing right now.
-enum ClickyCursorMoodRules {
+public enum ClickyCursorMoodRules {
     /// - Parameters:
     ///   - isListening: push-to-talk is held.
     ///   - isWaitingForAnswer: the question went out and nothing is spoken yet.
     ///   - isWorkingInApps: Do it for me is running, or a page is being read ahead.
     ///   - reactionMood: a reaction still playing (happy, unsure, startled, sorry).
-    static func moodToShow(
+    public static func moodToShow(
         isListening: Bool,
         isWaitingForAnswer: Bool,
         isWorkingInApps: Bool,
@@ -734,7 +734,7 @@ enum ClickyCursorBodyOutline {
 
 // MARK: - Math
 
-enum ClickyCursorMoodMath {
+public enum ClickyCursorMoodMath {
     static func lerp(_ startValue: Double, _ endValue: Double, _ fraction: Double) -> Double {
         // Written this way so fraction 0 and 1 give exactly the ends.
         startValue * (1 - fraction) + endValue * fraction
@@ -749,7 +749,7 @@ enum ClickyCursorMoodMath {
     /// The microphone's power level is small (speech is mostly under
     /// 0.35), so it is lifted to 0...1 the way the old listening waveform
     /// did: a little floor for room noise, then a gentle curve.
-    static func voiceLevel(fromAudioPowerLevel audioPowerLevel: Double) -> Double {
+    public static func voiceLevel(fromAudioPowerLevel audioPowerLevel: Double) -> Double {
         let levelAboveRoomNoise = max(audioPowerLevel - 0.008, 0)
         return pow(min(levelAboveRoomNoise * 2.85, 1), 0.76)
     }

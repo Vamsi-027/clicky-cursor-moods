@@ -17,24 +17,57 @@ Full-quality videos: [moods one after another](media/moods-chained.mp4), [all mo
 
 These clips are design previews made in the browser. The Swift code draws the same poses.
 
-## Code
+## Install
 
-The code uses only SwiftUI and Foundation (macOS 14+).
+It's a Swift package (macOS 14+, SwiftUI only, no other dependencies).
 
-- `ClickyCursorMoods.swift` holds the moods, poses, blending and body outline. It is plain math and has no UI.
-- `ClickyCursorMoodView.swift` is the SwiftUI view that draws a mood.
-- `ClickyCursorMoodTests.swift` has the tests, written with Swift Testing. Change the module name in its `@testable import` line to your app's.
+**In Xcode:** File → Add Package Dependencies…, paste `https://github.com/Vamsi-027/clicky-cursor-moods`, and add `ClickyCursorMoods` to your app.
+
+**In a `Package.swift`:**
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/Vamsi-027/clicky-cursor-moods", from: "0.1.0")
+],
+targets: [
+    .target(name: "YourApp", dependencies: [
+        .product(name: "ClickyCursorMoods", package: "clicky-cursor-moods")
+    ])
+]
+```
+
+**Or try it from the terminal:**
+
+```bash
+git clone https://github.com/Vamsi-027/clicky-cursor-moods
+cd clicky-cursor-moods
+swift test
+```
 
 ## Use
 
 ```swift
-ClickyCursorMoodView(
-    mood: .thinking,          // any ClickyCursorMood
-    audioPowerLevel: 0,       // mic level 0...1 while listening
-    isAnimating: true         // false pauses redraws when hidden
-)
+import SwiftUI
+import ClickyCursorMoods
+
+struct ContentView: View {
+    var body: some View {
+        ClickyCursorMoodView(mood: .thinking)
+    }
+}
 ```
 
-To pick a mood from your app's state, use `ClickyCursorMoodRules.moodToShow(...)`. Happy, unsure, startled and sorry are reactions: they play once, and `reactionLengthInSeconds` says how long. When it is up, switch back to the mood for what your app is doing.
+`ClickyCursorMoodView(mood:audioPowerLevel:isAnimating:)`:
+- `mood` is any `ClickyCursorMood`: `.calm`, `.listening`, `.thinking`, `.pointing`, `.working`, `.happy`, `.unsure`, `.startled` or `.sorry`. Change it and the cursor blends into the new mood over half a second.
+- `audioPowerLevel` is the microphone level, which drives the sound waves while listening.
+- `isAnimating: false` pauses redrawing while the cursor is hidden.
 
-MIT licensed, from Clicky (github.com/Vamsi-027/clicky).
+To pick a mood from your app's state, use `ClickyCursorMoodRules.moodToShow(isListening:isWaitingForAnswer:isWorkingInApps:reactionMood:)`. Happy, unsure, startled and sorry are reactions: they play once, and `reactionLengthInSeconds` says how long. When it is up, switch back to the mood for what your app is doing.
+
+## What's inside
+
+- `Sources/ClickyCursorMoods/ClickyCursorMoods.swift` holds the moods, poses, blending and body outline. It is plain math and has no UI.
+- `Sources/ClickyCursorMoods/ClickyCursorMoodView.swift` is the SwiftUI view that draws a mood in a `Canvas`.
+- `Tests/` has 24 tests, written with Swift Testing.
+
+MIT licensed. From [Clicky](https://clickyformac.vercel.app), a Mac companion that points, draws and talks you through your screen.

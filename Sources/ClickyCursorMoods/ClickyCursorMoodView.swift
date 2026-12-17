@@ -8,13 +8,24 @@
 //  the cursor is on this screen.
 //
 
+#if canImport(SwiftUI)
 import SwiftUI
 
-struct ClickyCursorMoodView: View {
+public struct ClickyCursorMoodView: View {
     let mood: ClickyCursorMood
     let audioPowerLevel: CGFloat
     /// False when the cursor is hidden on this screen, so nothing redraws.
     let isAnimating: Bool
+
+    /// - Parameters:
+    ///   - mood: what the cursor feels.
+    ///   - audioPowerLevel: the microphone level while listening (0 when not).
+    ///   - isAnimating: false pauses redrawing while the cursor is hidden.
+    public init(mood: ClickyCursorMood, audioPowerLevel: CGFloat = 0, isAnimating: Bool = true) {
+        self.mood = mood
+        self.audioPowerLevel = audioPowerLevel
+        self.isAnimating = isAnimating
+    }
 
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionOn
     @State private var moodAnimator = ClickyCursorMoodAnimator()
@@ -27,7 +38,7 @@ struct ClickyCursorMoodView: View {
     /// and the "?" fit around it.
     static let canvasSizeInCursorUnits: CGFloat = 60
 
-    var body: some View {
+    public var body: some View {
         let canvasSideInPoints = Self.canvasSizeInCursorUnits * Self.pointsPerCursorUnit
         TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: !isAnimating)) { _ in
             Canvas { graphicsContext, canvasSize in
@@ -454,3 +465,4 @@ enum ClickyCursorMoodDrawing {
         }
     }
 }
+#endif

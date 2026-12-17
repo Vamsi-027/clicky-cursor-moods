@@ -7,10 +7,12 @@
 //  outline staying a clean closed shape.
 //
 
+#if canImport(CoreGraphics)
 import CoreGraphics
+#endif
 import Foundation
 import Testing
-@testable import YourAppModule
+@testable import ClickyCursorMoods
 
 struct ClickyCursorMoodTests {
 
