@@ -21,13 +21,13 @@ These clips are design previews made in the browser. The Swift code draws the sa
 
 It's a Swift package (macOS 14+, SwiftUI only, no other dependencies).
 
-**In Xcode:** File → Add Package Dependencies…, paste `https://github.com/Vamsi-027/clicky-cursor-moods`, and add `ClickyCursorMoods` to your app.
+**In Xcode:** File → Add Package Dependencies…, paste `https://github.com/Vamsi-027/clicky-cursor-moods`, set the rule to **Branch: main**, and add `ClickyCursorMoods` to your app.
 
 **In a `Package.swift`:**
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Vamsi-027/clicky-cursor-moods", from: "0.1.0")
+    .package(url: "https://github.com/Vamsi-027/clicky-cursor-moods", branch: "main")
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
