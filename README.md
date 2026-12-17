@@ -57,10 +57,11 @@ struct ContentView: View {
 }
 ```
 
-`ClickyCursorMoodView(mood:audioPowerLevel:isAnimating:)`:
+`ClickyCursorMoodView(mood:audioPowerLevel:isAnimating:drawingScale:)`:
 - `mood` is any `ClickyCursorMood`: `.calm`, `.listening`, `.thinking`, `.pointing`, `.working`, `.happy`, `.unsure`, `.startled` or `.sorry`. Change it and the cursor blends into the new mood over half a second.
 - `audioPowerLevel` is the microphone level, which drives the sound waves while listening.
 - `isAnimating: false` pauses redrawing while the cursor is hidden.
+- `drawingScale` is 1 for cursor size (about 20 pt). Use 4 for a sharp 80 pt mascot; `scaleEffect` would blur it.
 
 To pick a mood from your app's state, use `ClickyCursorMoodRules.moodToShow(isListening:isWaitingForAnswer:isWorkingInApps:reactionMood:)`. Happy, unsure, startled and sorry are reactions: they play once, and `reactionLengthInSeconds` says how long. When it is up, switch back to the mood for what your app is doing.
 

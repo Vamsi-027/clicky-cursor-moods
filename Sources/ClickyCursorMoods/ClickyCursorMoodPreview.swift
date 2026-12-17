@@ -14,19 +14,20 @@ private struct ClickyCursorMoodGallery: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            ClickyCursorMoodView(mood: moodPickedByClicking, audioPowerLevel: 0.2)
-                .scaleEffect(3)
-                .frame(width: 180, height: 180)
+            ClickyCursorMoodView(mood: moodPickedByClicking, audioPowerLevel: 0.2, drawingScale: 4)
             Text(moodPickedByClicking.rawValue)
                 .font(.headline)
+                .foregroundStyle(Color(red: 14 / 255, green: 28 / 255, blue: 54 / 255))
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(90)), count: 5), spacing: 12) {
                 ForEach(ClickyCursorMood.allCases, id: \.self) { mood in
                     Button {
                         moodPickedByClicking = mood
                     } label: {
                         VStack(spacing: 4) {
-                            ClickyCursorMoodView(mood: mood, audioPowerLevel: 0.2)
-                            Text(mood.rawValue).font(.caption)
+                            ClickyCursorMoodView(mood: mood, audioPowerLevel: 0.2, drawingScale: 1.5)
+                            Text(mood.rawValue)
+                                .font(.caption)
+                                .foregroundStyle(Color(red: 51 / 255, green: 67 / 255, blue: 93 / 255))
                         }
                     }
                     .buttonStyle(.plain)

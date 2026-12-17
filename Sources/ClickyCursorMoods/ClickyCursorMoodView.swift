@@ -16,15 +16,20 @@ public struct ClickyCursorMoodView: View {
     let audioPowerLevel: CGFloat
     /// False when the cursor is hidden on this screen, so nothing redraws.
     let isAnimating: Bool
+    /// 1 is cursor size (about 20 pt wide). Bigger values draw it sharp at
+    /// that size, unlike `scaleEffect`, which would blur it.
+    let drawingScale: CGFloat
 
     /// - Parameters:
     ///   - mood: what the cursor feels.
     ///   - audioPowerLevel: the microphone level while listening (0 when not).
     ///   - isAnimating: false pauses redrawing while the cursor is hidden.
-    public init(mood: ClickyCursorMood, audioPowerLevel: CGFloat = 0, isAnimating: Bool = true) {
+    ///   - drawingScale: 1 is cursor size; 4 makes a sharp 80 pt mascot.
+    public init(mood: ClickyCursorMood, audioPowerLevel: CGFloat = 0, isAnimating: Bool = true, drawingScale: CGFloat = 1) {
         self.mood = mood
         self.audioPowerLevel = audioPowerLevel
         self.isAnimating = isAnimating
+        self.drawingScale = max(0.25, drawingScale)
     }
 
     @Environment(\.accessibilityReduceMotion) private var isReduceMotionOn
@@ -39,7 +44,8 @@ public struct ClickyCursorMoodView: View {
     static let canvasSizeInCursorUnits: CGFloat = 60
 
     public var body: some View {
-        let canvasSideInPoints = Self.canvasSizeInCursorUnits * Self.pointsPerCursorUnit
+        let pointsPerCursorUnitAtThisScale = Self.pointsPerCursorUnit * drawingScale
+        let canvasSideInPoints = Self.canvasSizeInCursorUnits * pointsPerCursorUnitAtThisScale
         TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: !isAnimating)) { _ in
             Canvas { graphicsContext, canvasSize in
                 // Date() rather than the timeline's date, so a mood change
@@ -54,14 +60,14 @@ public struct ClickyCursorMoodView: View {
                     pose,
                     in: graphicsContext,
                     canvasSize: canvasSize,
-                    pointsPerCursorUnit: Self.pointsPerCursorUnit
+                    pointsPerCursorUnit: pointsPerCursorUnitAtThisScale
                 )
             }
         }
         .frame(width: canvasSideInPoints, height: canvasSideInPoints)
         // A thin white edge and a small soft shadow keep it visible on
         // blue, dark or busy screens, instead of a glow.
-        .shadow(color: Color.black.opacity(0.3), radius: 2, x: 0, y: 1)
+        .shadow(color: Color.black.opacity(0.3), radius: 2 * drawingScale, x: 0, y: drawingScale)
         .allowsHitTesting(false)
     }
 }
