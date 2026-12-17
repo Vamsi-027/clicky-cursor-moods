@@ -1,5 +1,7 @@
 # Clicky cursor moods
 
+A blue triangle cursor with eyes that shows how it feels. It has nine moods: calm, listening, thinking, pointing, working, happy, unsure, startled and sorry. Moods blend into each other over half a second.
+
 ![Clicky's cursor moods playing one after another](media/moods-chained.gif)
 
 ## The moods
@@ -15,7 +17,7 @@ Full-quality videos: [moods one after another](media/moods-chained.mp4), [all mo
 
 These clips are design previews made in the browser. The Swift code draws the same poses.
 
-A blue triangle cursor with eyes that shows how it feels. It has nine moods: calm, listening, thinking, pointing, working, happy, unsure, startled and sorry. Moods blend into each other over half a second.
+## Code
 
 The code uses only SwiftUI and Foundation (macOS 14+).
 
