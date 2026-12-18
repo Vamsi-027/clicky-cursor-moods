@@ -1,6 +1,6 @@
 # Clicky cursor moods
 
-A blue triangle cursor with eyes that shows how it feels. It has nine moods: calm, listening, thinking, pointing, working, happy, unsure, startled and sorry. Moods blend into each other over half a second.
+A blue triangle cursor with eyes that shows how it feels. It has nine moods: calm, listening, thinking, pointing, working, happy, unsure, startled and sorry. Moods blend into each other in a quarter second, and reactions snap in.
 
 ![Clicky's cursor moods playing one after another](media/moods-chained.gif)
 
@@ -58,7 +58,7 @@ struct ContentView: View {
 ```
 
 `ClickyCursorMoodView(mood:audioPowerLevel:isAnimating:drawingScale:)`:
-- `mood` is any `ClickyCursorMood`: `.calm`, `.listening`, `.thinking`, `.pointing`, `.working`, `.happy`, `.unsure`, `.startled` or `.sorry`. Change it and the cursor blends into the new mood over half a second.
+- `mood` is any `ClickyCursorMood`: `.calm`, `.listening`, `.thinking`, `.pointing`, `.working`, `.happy`, `.unsure`, `.startled` or `.sorry`. Change it and the cursor blends into the new mood (0.25 s, 0.12 s into a reaction).
 - `audioPowerLevel` is the microphone level, which drives the sound waves while listening.
 - `isAnimating: false` pauses redrawing while the cursor is hidden.
 - `drawingScale` is 1 for cursor size (about 20 pt). Use 4 for a sharp 80 pt mascot; `scaleEffect` would blur it.
